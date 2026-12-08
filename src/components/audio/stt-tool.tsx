@@ -205,7 +205,7 @@ export function SttTool() {
   return (
     <div className="space-y-4">
       <p className="text-sm text-muted-foreground">
-        Dictate or upload an audio file — Whisper recognition runs entirely in
+        Dictate or upload an audio file - Whisper recognition runs entirely in
         your browser, the audio never leaves your computer. On first use a
         model (~80 MB) is downloaded and cached by the browser.
       </p>

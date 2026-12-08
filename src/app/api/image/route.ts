@@ -6,9 +6,9 @@ import { generateImage } from "@/lib/providers";
 import { checkRateLimit, clientIpFrom } from "@/lib/ratelimit";
 import { getOrCreateSession } from "@/lib/session";
 
-// Image generation runs ~2–5s but can spike under load. Vercel's default function
+// Image generation runs ~2-5s but can spike under load. Vercel's default function
 // cap (10s on Hobby) would kill a slow request mid-flight, and the Cloudflare proxy
-// in front then surfaces its own gateway 502 — exactly the error we return 500 to
+// in front then surfaces its own gateway 502 - exactly the error we return 500 to
 // avoid. Give the function 30s so the provider's 25s internal timeout (see
 // IMAGE_TIMEOUT_MS) fires first and returns the graceful JSON error instead.
 export const maxDuration = 30;
@@ -80,7 +80,7 @@ export async function POST(req: NextRequest) {
       .catch(() => {});
 
     // Missing-key errors are already user-facing; hide the rest.
-    // Note: do NOT use a gateway-class status (502/504) here — Cloudflare sits in
+    // Note: do NOT use a gateway-class status (502/504) here - Cloudflare sits in
     // front of the Vercel origin and replaces origin 502/504 with its own "Bad
     // gateway" page, discarding this JSON body so the client never sees the message.
     // 503 (config) / 500 (provider) pass through with the body intact.

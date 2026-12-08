@@ -14,14 +14,14 @@
  * chat UI renders plain text (whitespace-pre-wrap), hence no markdown.
  *
  * Markers arrive SPLIT across stream chunks (`【`, `†`, `】【` …), so the
- * rewriter buffers from `【` until the closing `】`. Everything here is pure —
- * no I/O — so it can be verified without the network.
+ * rewriter buffers from `【` until the closing `】`. Everything here is pure -
+ * no I/O - so it can be verified without the network.
  */
 
 /** Cap so a runaway/unclosed `【` cannot swallow the rest of the answer. */
 const MAX_MARKER_LENGTH = 64;
 
-/** Results pages of the search tool itself — never a useful source. */
+/** Results pages of the search tool itself - never a useful source. */
 const SEARCH_PAGE_HOSTS = ["exa.ai"];
 
 /** A long research loop can open dozens of pages; keep the list readable. */
@@ -69,7 +69,7 @@ export function recordToolPages(
 
 /**
  * Streaming rewriter. Feed every content delta through `push`, then call
- * `finish` once — it flushes a dangling partial marker and returns the
+ * `finish` once - it flushes a dangling partial marker and returns the
  * "Sources:" block (just the leftover when no page was opened).
  */
 export class CitationRewriter {

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ImageTool } from "@/components/images/image-tool";
 
 export const metadata: Metadata = {
-  title: "Images — AI Workspace",
+  title: "Images - AI Workspace",
   description: "Image generation with free models on Cloudflare Workers AI",
 };
 
@@ -17,7 +17,7 @@ export default function ImagesPage() {
           <p className="mt-1 text-sm text-muted-foreground">
             Create an image from a text description with the free image models
             on Cloudflare Workers AI. Generated images are not stored on the
-            server — download them if you want to keep them.
+            server - download them if you want to keep them.
           </p>
         </div>
         <ImageTool />

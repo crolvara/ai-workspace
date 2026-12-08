@@ -17,9 +17,9 @@ import { cn } from "@/lib/utils";
 const MAX_PROMPT_LENGTH = 2000;
 
 interface GenerationResult {
-  /** stable key — results are prepended, so an array index would shift */
+  /** stable key - results are prepended, so an array index would shift */
   id: string;
-  /** data URL — kept only in memory for this page visit */
+  /** data URL - kept only in memory for this page visit */
   image: string;
   prompt: string;
   text: string;

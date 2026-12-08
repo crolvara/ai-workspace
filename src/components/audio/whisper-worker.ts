@@ -18,7 +18,7 @@ export type WhisperWorkerOut =
   | { type: "result"; text: string }
   | { type: "error"; message: string };
 
-// Multilingual base model (~80 MB at q8) — small enough for the browser,
+// Multilingual base model (~80 MB at q8) - small enough for the browser,
 // good enough for Bulgarian + English dictation.
 const MODEL_ID = "onnx-community/whisper-base";
 

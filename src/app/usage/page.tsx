@@ -1,7 +1,7 @@
 import { db } from "@/lib/db";
 import { MODELS } from "@/lib/models";
 
-// Cached for a minute — three DB aggregates per request is otherwise an easy
+// Cached for a minute - three DB aggregates per request is otherwise an easy
 // load vector for a public page.
 export const revalidate = 60;
 
@@ -57,7 +57,7 @@ export default async function UsagePage() {
         <div>
           <h1 className="text-xl font-semibold tracking-tight">Usage</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Platform usage over the last 7 days. All models are free — we track
+            Platform usage over the last 7 days. All models are free - we track
             tokens and quotas, not money.
           </p>
         </div>
@@ -89,7 +89,7 @@ export default async function UsagePage() {
             </thead>
             <tbody>
               {perModel.map((row) => (
-                // The groupBy is (provider, model) — historic rows from removed
+                // The groupBy is (provider, model) - historic rows from removed
                 // providers can carry a model id that collides with a current
                 // one, so the key stays composite even though the provider
                 // column is no longer shown.
@@ -116,7 +116,7 @@ export default async function UsagePage() {
                     colSpan={4}
                     className="px-4 py-8 text-center text-muted-foreground"
                   >
-                    No data yet — send your first message.
+                    No data yet - send your first message.
                   </td>
                 </tr>
               )}

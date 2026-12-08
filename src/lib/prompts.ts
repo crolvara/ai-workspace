@@ -1,7 +1,7 @@
 /**
  * Prompt template helpers + built-in templates.
  *
- * Templates use {{variable}} placeholders. Built-ins are code (not DB rows) —
+ * Templates use {{variable}} placeholders. Built-ins are code (not DB rows) -
  * user-created prompts live in the Prompt table, scoped per session.
  */
 

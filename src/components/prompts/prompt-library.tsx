@@ -169,9 +169,9 @@ export function PromptLibrary() {
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
               Ready-made templates with variables like{" "}
-              <code className="rounded bg-muted px-1">{"{{topic}}"}</code> —
+              <code className="rounded bg-muted px-1">{"{{topic}}"}</code> -
               fill them in and continue in the chat. Your prompts are tied to
-              this browser — no sign-up.
+              this browser - no sign-up.
             </p>
           </div>
           <Button onClick={() => setEditor(EMPTY_EDITOR)}>+ New prompt</Button>
@@ -287,7 +287,7 @@ export function PromptLibrary() {
         </div>
       </div>
 
-      {/* Use dialog — fill variables, preview, send to chat */}
+      {/* Use dialog - fill variables, preview, send to chat */}
       <Dialog
         open={usePrompt !== null}
         onOpenChange={(open) => !open && setUsePrompt(null)}
@@ -297,7 +297,7 @@ export function PromptLibrary() {
             <DialogTitle>{usePrompt?.title}</DialogTitle>
             {useVariables.length > 0 && (
               <DialogDescription>
-                Fill in the variables — empty ones stay as placeholders.
+                Fill in the variables - empty ones stay as placeholders.
               </DialogDescription>
             )}
           </DialogHeader>

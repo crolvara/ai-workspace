@@ -39,7 +39,7 @@ export async function PATCH(req: NextRequest, ctx: Ctx) {
     },
   });
   if (!prompt) {
-    // Deleted between the update and the read — treat as not found.
+    // Deleted between the update and the read - treat as not found.
     return Response.json({ error: "Prompt not found." }, { status: 404 });
   }
   return Response.json({ prompt });

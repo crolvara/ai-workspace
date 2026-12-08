@@ -45,7 +45,7 @@ const MEMORY_SWEEP_THRESHOLD = 5_000;
 
 function memoryIncr(key: string, ttlSeconds: number): number {
   const now = Date.now();
-  // Expired entries are otherwise only replaced on same-key access — sweep so
+  // Expired entries are otherwise only replaced on same-key access - sweep so
   // unique keys (per-IP windows) can't grow the map unboundedly.
   if (memoryCounters.size > MEMORY_SWEEP_THRESHOLD) {
     for (const [k, v] of memoryCounters) {
@@ -102,7 +102,7 @@ async function incr(key: string, ttlSeconds: number): Promise<number> {
       const count = await redis.incr(key);
       if (count === 1) {
         // Keys are window-scoped, so a lost EXPIRE merely leaks one key until
-        // manual cleanup — it can no longer block an IP forever.
+        // manual cleanup - it can no longer block an IP forever.
         await redis.expire(key, ttlSeconds);
       }
       return count;
@@ -131,7 +131,7 @@ export async function checkRateLimit(ip: string): Promise<RateLimitResult> {
   const minuteWindow = Math.floor(Date.now() / 60_000);
 
   // Checked sequentially on purpose: a request denied at one tier must not
-  // consume the next tier's quota — otherwise spam (even with spoofed IPs)
+  // consume the next tier's quota - otherwise spam (even with spoofed IPs)
   // could exhaust the global cap and take the platform down for everyone.
   const minuteCount = await incr(`rl:min:${minuteWindow}:${ip}`, 120);
   if (minuteCount > PER_MINUTE) {
@@ -164,7 +164,7 @@ export async function checkRateLimit(ip: string): Promise<RateLimitResult> {
 /**
  * Client IP for rate limiting. `x-forwarded-for` is only trustworthy behind a
  * proxy that overwrites it (Vercel, nginx, Cloudflare). Exposed directly to
- * the internet it is spoofable, so per-IP limits are advisory there — the
+ * the internet it is spoofable, so per-IP limits are advisory there - the
  * global daily cap is the backstop.
  */
 export function clientIpFrom(headers: Headers): string {

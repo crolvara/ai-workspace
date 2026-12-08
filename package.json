@@ -2,7 +2,7 @@
   "name": "ai-workspace",
   "version": "1.0.0",
   "private": true,
-  "description": "Free AI models in one place — chat, comparison, prompts, OCR, audio and images. No sign-up required.",
+  "description": "Free AI models in one place - chat, comparison, prompts, OCR, audio and images. No sign-up required.",
   "license": "MIT",
   "repository": {
     "type": "git",

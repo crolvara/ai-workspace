@@ -12,7 +12,7 @@ import {
 import { checkRateLimit, clientIpFrom } from "@/lib/ratelimit";
 import { getOrCreateSession } from "@/lib/session";
 
-// Web-search answers (browser_search) take ~10-20 s end to end — above the
+// Web-search answers (browser_search) take ~10-20 s end to end - above the
 // 10 s Vercel default without fluid compute. 60 s is the Hobby ceiling.
 export const maxDuration = 60;
 
@@ -128,7 +128,7 @@ export async function POST(req: NextRequest) {
         try {
           controller.enqueue(sseEncode(payload));
         } catch {
-          // The consumer cancelled between our checks — stop writing.
+          // The consumer cancelled between our checks - stop writing.
           clientGone = true;
         }
       };
@@ -154,7 +154,7 @@ export async function POST(req: NextRequest) {
       // An error raised because the client left is an abort, not a failure.
       const failed = streamError !== null && !aborted;
 
-      // Persist whatever the model produced (also on abort / provider error) —
+      // Persist whatever the model produced (also on abort / provider error) -
       // the tokens are spent and the user should find the partial answer.
       if (!ephemeral && convId && fullText) {
         try {
@@ -175,7 +175,7 @@ export async function POST(req: NextRequest) {
           });
         } catch (dbErr) {
           // A DB hiccup must not turn an already-streamed answer into an
-          // error event — the client would discard text the user has read.
+          // error event - the client would discard text the user has read.
           console.error("chat: failed to persist assistant message:", dbErr);
         }
       }

@@ -45,7 +45,7 @@ model Message {
   @@index([conversationId, createdAt])
 }
 
-// One row per completed model call — powers the usage dashboard.
+// One row per completed model call - powers the usage dashboard.
 model UsageLog {
   id           String   @id @default(cuid())
   sessionId    String?

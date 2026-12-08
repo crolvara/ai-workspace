@@ -21,20 +21,20 @@ import type {
 const MAX_TEXT_LENGTH = 1000;
 
 const VOICE_OPTIONS: { id: KokoroVoice; label: string }[] = [
-  { id: "af_heart", label: "Heart — female, American" },
-  { id: "af_bella", label: "Bella — female, American" },
-  { id: "af_nicole", label: "Nicole — female, whispering" },
-  { id: "am_michael", label: "Michael — male, American" },
-  { id: "am_fenrir", label: "Fenrir — male, American" },
-  { id: "bf_emma", label: "Emma — female, British" },
-  { id: "bm_george", label: "George — male, British" },
-  { id: "bm_fable", label: "Fable — male, British" },
+  { id: "af_heart", label: "Heart - female, American" },
+  { id: "af_bella", label: "Bella - female, American" },
+  { id: "af_nicole", label: "Nicole - female, whispering" },
+  { id: "am_michael", label: "Michael - male, American" },
+  { id: "am_fenrir", label: "Fenrir - male, American" },
+  { id: "bf_emma", label: "Emma - female, British" },
+  { id: "bm_george", label: "George - male, British" },
+  { id: "bm_fable", label: "Fable - male, British" },
 ];
 
 const SPEED_OPTIONS = [
-  { value: "0.8", label: "0.8× — slow" },
-  { value: "1", label: "1× — normal" },
-  { value: "1.25", label: "1.25× — fast" },
+  { value: "0.8", label: "0.8× - slow" },
+  { value: "1", label: "1× - normal" },
+  { value: "1.25", label: "1.25× - fast" },
 ] as const;
 
 type Phase =
@@ -109,7 +109,7 @@ export function TtsTool() {
       <p className="text-sm text-muted-foreground">
         Kokoro speech synthesis runs entirely in your browser. On first use a
         model (~90 MB) is downloaded and cached by the browser. For now the
-        voices are <strong>English</strong> only — Kokoro does not yet support
+        voices are <strong>English</strong> only - Kokoro does not yet support
         Bulgarian.
       </p>
 

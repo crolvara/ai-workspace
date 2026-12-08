@@ -20,7 +20,7 @@ export interface UsageOut {
 // OpenRouter and Gemini were removed 15.08.2026 (chat is Groq-only now).
 const PROVIDER_KEY_ENV: Record<ProviderId, string> = {
   groq: "GROQ_API_KEY",
-  // Cloudflare also needs CLOUDFLARE_ACCOUNT_ID — see missingKeyMessage.
+  // Cloudflare also needs CLOUDFLARE_ACCOUNT_ID - see missingKeyMessage.
   cloudflare: "CLOUDFLARE_API_TOKEN",
 };
 
@@ -68,10 +68,10 @@ async function* streamGroq(
       // Groq reasoning models (gpt-oss, qwen) otherwise put their internal
       // <think>…</think> deliberation in the streamed content and it reaches
       // the UI verbatim. "hidden" keeps only the final answer. Sent ONLY for
-      // flagged models — Groq 400s on the param for non-reasoning models.
+      // flagged models - Groq 400s on the param for non-reasoning models.
       // Both params are Groq-specific, hence the casts past the SDK types.
       ...(model.reasoning ? ({ reasoning_format: "hidden" } as object) : {}),
-      // Built-in web search, executed on Groq's side — no tool loop here.
+      // Built-in web search, executed on Groq's side - no tool loop here.
       ...(model.webSearch
         ? ({ tools: [{ type: "browser_search" }] } as object)
         : {}),
@@ -110,11 +110,11 @@ async function* streamGroq(
  * Two things break otherwise: a failed/empty assistant turn persists only the
  * user row (dangling user message), and the 30-message window can begin on an
  * assistant message. Both yield assistant-leading or non-alternating contents
- * that strict providers reject, wedging the conversation. (Gemini — removed
- * 15.08.2026 — was the original offender; the invariant is kept because it is
+ * that strict providers reject, wedging the conversation. (Gemini - removed
+ * 15.08.2026 - was the original offender; the invariant is kept because it is
  * cheap and any future strict provider benefits.) We drop leading assistant
  * messages, collapse same-role runs to the latest message, and drop a trailing
- * user message so the result always ends on an assistant turn — ready for a
+ * user message so the result always ends on an assistant turn - ready for a
  * fresh user message to follow.
  */
 export function sanitizeHistory(
@@ -147,7 +147,7 @@ export function streamChat(
 }
 
 export interface GeneratedImage {
-  /** `data:<mime>;base64,…` — ready for <img src> and download links */
+  /** `data:<mime>;base64,…` - ready for <img src> and download links */
   dataUrl: string;
   /** Optional accompanying text returned alongside the image */
   text: string;
@@ -172,7 +172,7 @@ export function generateImage(
  * (`flux-1-schnell`, FLUX.2 klein/dev) wrap the result as JSON
  * `{ result: { image: "<base64 jpeg>" } }`. WARNING: the SDXL / Stable Diffusion
  * models on Workers AI return a raw binary PNG body instead (content-type
- * image/png, no JSON) — adding one to IMAGE_MODELS would break the JSON parse
+ * image/png, no JSON) - adding one to IMAGE_MODELS would break the JSON parse
  * below and needs a separate binary branch. Free daily Neuron allocation covers a
  * couple hundred FLUX schnell images.
  */
@@ -202,7 +202,7 @@ async function generateImageCloudflare(
   }
 
   // A 200 can still carry a Workers AI failure (`success:false`), in which case
-  // `result` is null — surface the reported error rather than blaming the prompt.
+  // `result` is null - surface the reported error rather than blaming the prompt.
   const json = (await res.json()) as {
     result?: { image?: string } | null;
     success?: boolean;

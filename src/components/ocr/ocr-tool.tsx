@@ -28,7 +28,7 @@ function buildStructurePrompt(raw: string): string {
 Rules:
 - Remove OCR artifacts, stray symbols, and fragments that are clearly not part of the document (browser or app UI, toolbar icons, tab titles, page chrome).
 - Fix line breaks and paragraph structure; keep real paragraphs and lists.
-- Do NOT translate, rephrase, summarize, or add anything — preserve the original wording and language.
+- Do NOT translate, rephrase, summarize, or add anything - preserve the original wording and language.
 - Output only the cleaned text, with no explanations, headings, or code fences.
 
 OCR text:
@@ -109,7 +109,7 @@ export function OcrTool() {
         // Auto-clean the raw recognition so the user gets structured text
         // directly instead of the noisy OCR output. The cleanup streams into the
         // (still empty) textarea and reveals the raw text if it fails, so we
-        // deliberately do NOT setText(recognized) here — that would flash the
+        // deliberately do NOT setText(recognized) here - that would flash the
         // garbled version before the cleaned one replaces it.
         if (recognized) {
           structureRef.current(recognized);
@@ -178,7 +178,7 @@ export function OcrTool() {
         body: JSON.stringify({
           message: buildStructurePrompt(raw),
           model: DEFAULT_MODEL_KEY,
-          // Don't persist this as a conversation — it's a one-off cleanup pass.
+          // Don't persist this as a conversation - it's a one-off cleanup pass.
           ephemeral: true,
         }),
         signal: controller.signal,
@@ -196,7 +196,7 @@ export function OcrTool() {
       // We overwrite the textarea live as chunks arrive (the value is controlled
       // by `text`, so each setText replaces whatever was shown). On ANY failure
       // we restore `original` so the user is never left with half-cleaned text
-      // or — on the auto path — an empty box.
+      // or - on the auto path - an empty box.
       for await (const event of readChatStream(res)) {
         if (event.type === "delta") {
           cleaned += event.text;
@@ -215,7 +215,7 @@ export function OcrTool() {
         toast.error("Cleanup returned an empty result. Please try again.");
       }
     } catch (err) {
-      // Aborted (component unmounting) — leave state alone, nothing to restore.
+      // Aborted (component unmounting) - leave state alone, nothing to restore.
       if (err instanceof DOMException && err.name === "AbortError") return;
       console.error("OCR cleanup failed:", err);
       setText(original);
@@ -233,7 +233,7 @@ export function OcrTool() {
 
   const isBusy = phase.name === "loading" || phase.name === "recognizing";
   // Also block starting a new recognition while a cleanup stream is writing to
-  // the textarea — otherwise the two overwrite each other's setText calls.
+  // the textarea - otherwise the two overwrite each other's setText calls.
   const inputLocked = isBusy || isStructuring;
 
   return (
@@ -241,11 +241,11 @@ export function OcrTool() {
       <div className="mx-auto max-w-4xl space-y-4 px-4 py-6">
         <div>
           <h1 className="text-xl font-semibold tracking-tight">
-            OCR — text from image
+            OCR - text from image
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
             Recognition (Bulgarian + English) runs entirely in your browser
-            with Tesseract — the image never leaves your computer. Clean up with
+            with Tesseract - the image never leaves your computer. Clean up with
             AI removes recognition noise and restores the structure.
           </p>
         </div>

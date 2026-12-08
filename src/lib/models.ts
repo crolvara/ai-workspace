@@ -1,6 +1,6 @@
 // OpenRouter and Gemini were REMOVED 15.08.2026 (they stopped working; chat is
 // Groq-only now). Historic UsageLog rows still carry "openrouter"/"gemini" as
-// raw strings — /usage falls back to the raw value when a label is missing.
+// raw strings - /usage falls back to the raw value when a label is missing.
 export type ProviderId = "groq" | "cloudflare";
 
 export interface ModelDef {
@@ -14,7 +14,7 @@ export interface ModelDef {
   /**
    * Reasoning model (emits internal <think>…</think> deliberation). For Groq
    * models this makes providers.ts send `reasoning_format: "hidden"` so the
-   * thinking never reaches the UI. Do NOT set it on non-reasoning Groq models —
+   * thinking never reaches the UI. Do NOT set it on non-reasoning Groq models -
    * Groq rejects the param with a 400 there.
    */
   reasoning?: boolean;
@@ -28,10 +28,10 @@ export interface ModelDef {
 }
 
 // (PROVIDER_LABELS was removed 15.08.2026 together with the last UI spot that
-// showed a provider name — the UI deliberately shows model names only.)
+// showed a provider name - the UI deliberately shows model names only.)
 
 /**
- * Free models only, Groq-only since 15.08.2026. Groq rotates its free catalog —
+ * Free models only, Groq-only since 15.08.2026. Groq rotates its free catalog -
  * when a model starts returning 404/410, replace it here (live list:
  * `curl -H "Authorization: Bearer $GROQ_API_KEY" https://api.groq.com/openai/v1/models`).
  * Decommissions so far: llama-4-scout (18.07.2026, no notice),
@@ -39,9 +39,9 @@ export interface ModelDef {
  * (silently, ~July 2026), llama-3.1-8b-instant (silently, by 25.08.2026),
  * groq/compound-mini AND the full groq/compound (both decommissioned 21.09.2026;
  * web search now comes from gpt-oss + the browser_search tool) and qwen/qwen3.6-27b (email
- * 01.09.2026, decommission 14.09.2026 — swapped for qwen/qwen3.8-27b on
+ * 01.09.2026, decommission 14.09.2026 - swapped for qwen/qwen3.8-27b on
  * 02.09.2026; unlike the earlier ones Groq promised to auto-route this one, but
- * a verified model beats a silent transfer) — all were in this list at the time.
+ * a verified model beats a silent transfer) - all were in this list at the time.
  * Before swapping a model verify the flags it is listed with: qwen3.8 was checked
  * live for `reasoning_format: "hidden"` (accepted, no <think> in the stream).
  * A changed `key` is safe: conversations store it, but the loader falls back to
@@ -53,7 +53,7 @@ export const MODELS: ModelDef[] = [
     id: "openai/gpt-oss-120b",
     provider: "groq",
     label: "GPT OSS 120B",
-    description: "Best all-round model — OpenAI open weights",
+    description: "Best all-round model - OpenAI open weights",
     reasoning: true,
   },
   {
@@ -74,7 +74,7 @@ export const MODELS: ModelDef[] = [
   },
   {
     // Replaces groq/compound (decommissioned 21.09.2026 with compound-mini):
-    // gpt-oss + Groq's built-in browser_search tool. Deliberately on the 20B —
+    // gpt-oss + Groq's built-in browser_search tool. Deliberately on the 20B -
     // Groq rate limits are PER MODEL, and one search question costs ~45-150k
     // prompt tokens (the model opens pages in a loop). On the 120B that would
     // starve Одитпро's chat assistant, which shares the account and model;
@@ -84,7 +84,7 @@ export const MODELS: ModelDef[] = [
     id: "openai/gpt-oss-20b",
     provider: "groq",
     label: "GPT OSS 20B + Web",
-    description: "Searches the web — for current events and fresh facts",
+    description: "Searches the web - for current events and fresh facts",
     reasoning: true,
     webSearch: true,
   },
@@ -98,7 +98,7 @@ export function getModel(key: string): ModelDef | undefined {
 
 /**
  * Free image-generation models. The Gemini API free tier dropped image models
- * (returns 429 quota=0), and OpenRouter has no free image-output models — so the
+ * (returns 429 quota=0), and OpenRouter has no free image-output models - so the
  * only working free route is Cloudflare Workers AI (free daily Neuron allocation).
  * Needs CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_API_TOKEN. Same rotation rule: replace
  * here when a model id is retired. `id` is the Workers AI model path.
@@ -109,7 +109,7 @@ export const IMAGE_MODELS: ModelDef[] = [
     id: "@cf/black-forest-labs/flux-1-schnell",
     provider: "cloudflare",
     label: "FLUX.1 [schnell]",
-    description: "Black Forest Labs — fast, high-quality, free via Cloudflare",
+    description: "Black Forest Labs - fast, high-quality, free via Cloudflare",
   },
 ];
 

@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     template: "%s · AI Workspace",
   },
   description:
-    "Free AI models in one place — chat, comparison, prompts, OCR, audio and images. No sign-up required.",
+    "Free AI models in one place - chat, comparison, prompts, OCR, audio and images. No sign-up required.",
 };
 
 export default function RootLayout({

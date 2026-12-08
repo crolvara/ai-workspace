@@ -5,7 +5,7 @@
 <h1 align="center">AI Workspace</h1>
 
 <p align="center">
-  Free AI models in one place — chat, comparison, prompts, OCR, audio and images.<br>
+  Free AI models in one place - chat, comparison, prompts, OCR, audio and images.<br>
   No sign-up, no billing, no tracking.
 </p>
 
@@ -17,7 +17,7 @@
   <img src="https://img.shields.io/badge/Tailwind-4-black" alt="Tailwind 4">
 </p>
 
-![AI Workspace — chat](docs/screenshot-light.png)
+![AI Workspace - chat](docs/screenshot-light.png)
 
 ## What it does
 
@@ -25,10 +25,10 @@
 |---|---|
 | **Chat** | Streaming chat (SSE) with free models on Groq, incl. one with built-in web search (answers list the pages it opened), per-browser conversation history, no account needed |
 | **Compare** | Ask once, get side-by-side answers from up to 3 models with latency and token stats |
-| **Prompts** | Prompt library — built-in templates with `{{variables}}` plus your own, saved per session |
-| **OCR** | Image → text with Tesseract.js, English + Bulgarian, **fully in the browser** — the image never leaves your machine |
+| **Prompts** | Prompt library - built-in templates with `{{variables}}` plus your own, saved per session |
+| **OCR** | Image → text with Tesseract.js, English + Bulgarian, **fully in the browser** - the image never leaves your machine |
 | **Audio** | Speech-to-text (Whisper) and text-to-speech (Kokoro), **fully in the browser** via Web Workers + WASM |
-| **Images** | Image generation UI — currently no free provider route exists (see note below) |
+| **Images** | Image generation UI - currently no free provider route exists (see note below) |
 | **Usage** | Request, token and latency statistics for the last 7 days |
 
 Sessions are anonymous: an httpOnly cookie gives each browser its own history. No accounts, no personal data.
@@ -63,14 +63,14 @@ npx prisma migrate dev
 npm run dev
 ```
 
-Missing API keys don't break the app — the affected endpoints return a friendly error message instead.
+Missing API keys don't break the app - the affected endpoints return a friendly error message instead.
 
 ### Commands
 
 | Command | Description |
 |---|---|
 | `npm run dev` | Dev server (Turbopack) |
-| `npm run build` | Production build (needs the DB reachable — `/usage` is prerendered) |
+| `npm run build` | Production build (needs the DB reachable - `/usage` is prerendered) |
 | `npx prisma migrate dev` | Apply / create migrations |
 | `npx prisma generate` | Regenerate the Prisma client (output is gitignored) |
 | `npm run db:cleanup` | Data retention: drops 180-day-idle sessions and 90-day-old usage logs |
@@ -80,12 +80,12 @@ Missing API keys don't break the app — the affected endpoints return a friendl
 
 | Path | Description |
 |---|---|
-| `src/lib/models.ts` | Model registry — add or replace models here, nothing else hardcodes model ids |
+| `src/lib/models.ts` | Model registry - add or replace models here, nothing else hardcodes model ids |
 | `src/lib/providers.ts` | Streaming layer (Groq via the `openai` package with a `baseURL` override) |
 | `src/lib/ratelimit.ts` | Per-IP minute/day limits + global daily kill switch |
-| `src/lib/session.ts` | Anonymous session cookie — all data access is scoped by it |
+| `src/lib/session.ts` | Anonymous session cookie - all data access is scoped by it |
 | `src/app/api/chat/route.ts` | SSE endpoint (`meta` → `delta`* → `done` \| `error`) with message + usage persistence |
-| `src/components/audio/*-worker.ts` | Whisper and Kokoro Web Workers (kept separate — their ONNX runtimes conflict in one process) |
+| `src/components/audio/*-worker.ts` | Whisper and Kokoro Web Workers (kept separate - their ONNX runtimes conflict in one process) |
 
 ### Abuse protection
 
@@ -97,13 +97,13 @@ RATE_LIMIT_PER_MINUTE=10   RATE_LIMIT_PER_DAY=200   GLOBAL_DAILY_REQUEST_CAP=500
 
 ### Privacy
 
-- OCR and audio run entirely client-side — files never reach the server.
-- Generated images are never stored — they return as data URLs; only a usage-log row remains.
+- OCR and audio run entirely client-side - files never reach the server.
+- Generated images are never stored - they return as data URLs; only a usage-log row remains.
 - Old sessions and logs are purged by `npm run db:cleanup` (180 / 90 days).
 
 ### A note on image generation
 
-The only working free image-generation route is **Cloudflare Workers AI** (FLUX.1 schnell, free daily Neuron allocation) — the Gemini API free tier dropped image models and OpenRouter's catalog has no free image-output models (both providers were removed from this app on 15.08.2026). Model registries live in `src/lib/models.ts`, so adding another provider is a small, localized change.
+The only working free image-generation route is **Cloudflare Workers AI** (FLUX.1 schnell, free daily Neuron allocation) - the Gemini API free tier dropped image models and OpenRouter's catalog has no free image-output models (both providers were removed from this app on 15.08.2026). Model registries live in `src/lib/models.ts`, so adding another provider is a small, localized change.
 
 ## License
 

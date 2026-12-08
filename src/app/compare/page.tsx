@@ -31,7 +31,7 @@ export default function ComparePage() {
   const [isRunning, setIsRunning] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
 
-  // Ensure the session cookie exists before the parallel /api/chat calls —
+  // Ensure the session cookie exists before the parallel /api/chat calls -
   // otherwise a first visit races to create several sessions at once.
   useEffect(() => {
     void fetch("/api/session").catch(() => {});

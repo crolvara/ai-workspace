@@ -75,7 +75,7 @@ export function ChatApp() {
 
   // Draft handed over from the Prompt Library (/prompts → "To chat").
   // Read in an effect (not a useState initializer) so SSR markup and the
-  // first client render match — sessionStorage exists only in the browser.
+  // first client render match - sessionStorage exists only in the browser.
   useEffect(() => {
     const draft = sessionStorage.getItem(CHAT_DRAFT_KEY);
     if (draft) {
@@ -308,7 +308,7 @@ export function ChatApp() {
                   What can I help you with?
                 </h1>
                 <p className="mt-2.5 text-sm text-muted-foreground">
-                  Pick a model and start a conversation — free, no sign-up.
+                  Pick a model and start a conversation - free, no sign-up.
                 </p>
                 <div className="mx-auto mt-7 flex max-w-md flex-wrap justify-center gap-2">
                   {STARTER_PROMPTS.map((s) => (
@@ -388,7 +388,7 @@ export function ChatApp() {
                   </SelectValue>
                 </SelectTrigger>
                 <SelectContent side="top" align="start" alignItemWithTrigger={false}>
-                  {/* Flat list — provider names are deliberately not shown in
+                  {/* Flat list - provider names are deliberately not shown in
                       the UI, only model names. */}
                   {MODELS.map((m) => (
                     <SelectItem key={m.key} value={m.key}>
